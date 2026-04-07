@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEO BANK | Digital Banking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #f0f4f9; }
+    .glass-card { background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-radius: 2rem; transition: 0.3s; }
+    .page-section { display: none; animation: fadeInUp 0.5s; }
+    .page-section.active-page { display: block; }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .nav-active { background-color: #ff9800; color: #002147; border-radius: 40px; font-weight: 600; }
+    .status-badge { font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 9999px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (same as before) -->
+  <header class="sticky top-0 z-50 bg-[#002147] shadow-xl">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-[#ff9800] flex items-center justify-center"><i class="fas fa-university text-[#002147]"></i></div><span class="text-white text-2xl font-bold">NEO<span class="text-[#ff9800]">BANK</span></span></div>
+      <nav class="hidden md:flex gap-2">
+        <button data-page="home" class="nav-link px-4 py-2 text-white rounded-full">Home</button>
+        <button data-page="services" class="nav-link px-4 py-2 text-white rounded-full">Services</button>
+        <button data-page="notice" class="nav-link px-4 py-2 text-white rounded-full">Notice</button>
+        <button data-page="contact" class="nav-link px-4 py-2 text-white rounded-full">Contact</button>
+        <button data-page="apply" class="bg-[#ff9800] text-[#002147] font-bold px-5 py-2 rounded-full">Apply Now</button>
+      </nav>
+      <div class="md:hidden relative"><button id="mobileMenuBtn" class="text-white text-2xl"><i class="fas fa-bars"></i></button><div id="mobileMenu" class="absolute right-0 top-12 w-48 bg-[#002147] rounded-2xl p-3 hidden flex-col gap-2"></div></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-5 md:px-8 py-10">
+    <!-- HOME -->
+    <section id="homeSection" class="page-section active-page"><div class="flex flex-col lg:flex-row items-center gap-12"><div class="flex-1 text-center lg:text-left"><h1 class="text-5xl font-extrabold text-[#002147]">Secure & Trusted <span class="text-[#ff9800]">Digital Banking</span></h1><p class="text-gray-700 mt-5">স্মার্ট ব্যাংকিং, সম্পূর্ণ ডিজিটাল।</p><button data-page="apply" class="mt-8 bg-[#ff9800] font-bold py-3 px-8 rounded-full">Apply Now →</button></div><div class="flex-1 flex justify-center"><div class="w-72 h-72 rounded-full bg-gradient-to-tr from-[#002147]/10 to-[#ff9800]/30 flex items-center justify-center"><i class="fas fa-shield-alt text-7xl text-[#ff9800]"></i></div></div></div></section>
+    <!-- SERVICES -->
+    <section id="servicesSection" class="page-section"><h2 class="text-3xl font-bold text-center mb-12">Services</h2><div class="grid md:grid-cols-3 gap-8"><div class="glass-card p-6 text-center"><i class="fas fa-piggy-bank text-4xl text-[#ff9800] mb-4"></i><h3 class="text-xl font-bold">Savings</h3></div><div class="glass-card p-6 text-center"><i class="fas fa-bolt text-4xl text-[#ff9800] mb-4"></i><h3 class="text-xl font-bold">Quick Loans</h3></div><div class="glass-card p-6 text-center"><i class="fas fa-credit-card text-4xl text-[#ff9800] mb-4"></i><h3 class="text-xl font-bold">Digital Cards</h3></div></div></section>
+    <!-- NOTICE -->
+    <section id="noticeSection" class="page-section"><div class="bg-white/70 rounded-3xl p-6 border-l-8 border-[#ff9800]"><h2 class="text-2xl font-bold">Notices</h2><ul><li>✅ New interest rates from May</li><li>📱 Mobile app updated</li></ul></div></section>
+    <!-- CONTACT -->
+    <section id="contactSection" class="page-section"><div class="glass-card p-8 text-center"><i class="fas fa-headset text-5xl text-[#ff9800]"></i><h2 class="text-2xl font-bold mt-2">Support</h2><div class="mt-4"><a href="mailto:support@neobank.com" class="bg-[#002147] text-white px-6 py-2 rounded-full inline-block">Email</a></div></div></section>
+
+    <!-- APPLY FORM -->
+    <section id="applySection" class="page-section">
+      <div class="glass-card p-6 md:p-10">
+        <h2 class="text-3xl font-bold border-b-4 border-[#ff9800] inline-block pb-2 mb-8">Open Account</h2>
+        <form id="applicationForm" class="space-y-7">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><label>Full Name *</label><input type="text" id="fullName" required class="w-full border rounded-xl px-4 py-3"></div>
+            <div><label>Email *</label><input type="email" id="email" required class="w-full border rounded-xl px-4 py-3"></div>
+            <div><label>Father's Name *</label><input type="text" id="fatherName" required class="w-full border rounded-xl px-4 py-3"></div>
+            <div><label>Mother's Name *</label><input type="text" id="motherName" required class="w-full border rounded-xl px-4 py-3"></div>
+            <div><label>DOB *</label><input type="date" id="dob" required class="w-full border rounded-xl px-4 py-3"></div>
+            <div><label>Gender *</label><select id="gender" required class="w-full border rounded-xl px-4 py-3"><option>Male</option><option>Female</option></select></div>
+            <div><label>NID *</label><input type="text" id="nid" required class="w-full border rounded-xl px-4 py-3"></div>
+            <div><label>Phone *</label><input type="tel" id="phone" required placeholder="+8801XXXXXXXXX" class="w-full border rounded-xl px-4 py-3"></div>
+            <div class="md:col-span-2"><label>Address *</label><textarea id="address" rows="2" required class="w-full border rounded-xl px-4 py-3"></textarea></div>
+          </div>
+          <div class="bg-orange-50 rounded-2xl p-6 border-2 border-[#ff9800]">
+            <div class="flex justify-between"><div><p class="font-bold">Processing Fee: 10,000 BDT</p></div><div><button type="button" id="copyBkashBtn" class="bg-[#ff9800] text-white px-3 py-1 rounded-full">Copy bKash: +8801919456915</button></div></div>
+            <div class="mt-4"><label>Transaction ID *</label><input type="text" id="transactionId" required class="w-full border-2 rounded-xl px-4 py-3"></div>
+          </div>
+          <div class="flex justify-center"><button type="submit" class="bg-gradient-to-r from-[#ff9800] to-orange-600 font-bold py-4 px-14 rounded-full shadow-xl text-xl">Submit Application</button></div>
+        </form>
+        <div id="formToast" class="hidden mt-5 text-center"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#002147] text-white text-center py-4">© NEOBANK</footer>
+
+  <!-- Admin PIN Modal -->
+  <div id="pinModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center"><div class="bg-white rounded-2xl p-8 w-96 text-center"><i class="fas fa-lock text-4xl text-[#ff9800]"></i><h3 class="text-2xl font-bold">Admin Access</h3><input type="password" id="adminPin" placeholder="PIN" class="w-full border rounded-xl px-4 py-3 mt-5"><div class="flex gap-3 mt-6"><button id="pinSubmitBtn" class="bg-[#ff9800] font-bold py-2 px-5 rounded-full">Unlock</button><button id="pinCloseBtn" class="border py-2 px-5 rounded-full">Cancel</button></div><p class="text-xs text-gray-400 mt-3">Default PIN: 1234</p></div></div>
+
+  <!-- Admin Dashboard (real-time Firebase) -->
+  <div id="adminDashboardModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[110] hidden items-center justify-center p-4"><div class="bg-white w-full max-w-7xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col"><div class="flex justify-between items-center p-5 bg-[#002147] text-white"><h2 class="text-2xl font-bold"><i class="fas fa-chart-line"></i> Master Dashboard</h2><button id="closeDashboardBtn" class="text-white text-3xl hover:text-[#ff9800]">&times;</button></div><div class="p-6 overflow-auto"><div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8"><div class="bg-[#002147] text-white p-5 rounded-2xl"><p class="text-sm">Total Applicants</p><p id="totalApplicantsStat" class="text-4xl font-bold">0</p></div><div class="bg-green-700 text-white p-5 rounded-2xl"><p class="text-sm">Approved</p><p id="approvedCountStat" class="text-4xl font-bold">0</p></div><div class="bg-blue-700 text-white p-5 rounded-2xl"><p class="text-sm">Revenue USD</p><p id="totalRevenueUSD" class="text-4xl font-bold">$0</p></div><div class="bg-orange-600 text-white p-5 rounded-2xl"><p class="text-sm">Revenue BDT</p><p id="totalRevenueBDT" class="text-4xl font-bold">৳0</p></div></div><div class="overflow-x-auto"><table class="min-w-full"><thead class="bg-gray-100"><tr><th class="p-3">Name</th><th>Email</th><th>NID</th><th>Phone</th><th>TxID</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminTableBody"></tbody></table></div></div></div></div>
+
+  <script type="module">
+    // ========== 🔥 FIREBASE CONFIGURATION - REPLACE WITH YOUR OWN ==========
+    // Step 1: Go to https://console.firebase.google.com/ and create a project
+    // Step 2: Register a web app, copy the config below
+    // Step 3: Enable Firestore Database in "test mode"
+    // =======================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",            // 🔁 Replace this
+      authDomain: "your-project.firebaseapp.com",
+      projectId: "your-project-id",
+      storageBucket: "your-project.appspot.com",
+      messagingSenderId: "123456789",
+      appId: "1:123456789:web:abcdef"
+    };
+
+    // Import Firebase modules
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, updateDoc, doc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    let db = null;
+    let applicationsCol = null;
+    let firebaseEnabled = false;
+    let unsubscribe = null;
+
+    // Check if config is valid (not placeholder)
+    const isValid = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+    if (isValid) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        applicationsCol = collection(db, "applications");
+        firebaseEnabled = true;
+        console.log("✅ Firebase connected - real-time sync ACTIVE!");
+      } catch(e) { console.error("Firebase error:", e); firebaseEnabled = false; }
+    } else {
+      console.warn("⚠️ Firebase not configured. Using localStorage only (data won't sync across devices). Set up Firebase for cross-device sync.");
+    }
+
+    // Global state
+    let applications = [];
+
+    // Real-time listener (Firebase) OR localStorage fallback
+    function initDataSync() {
+      if (firebaseEnabled && db) {
+        const q = query(applicationsCol, orderBy("timestamp", "desc"));
+        unsubscribe = onSnapshot(q, (snapshot) => {
+          applications = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          updateAdminUI();
+        }, (err) => console.error(err));
+      } else {
+        // Fallback to localStorage
+        const stored = localStorage.getItem("neo_apps_fallback");
+        applications = stored ? JSON.parse(stored) : [];
+        updateAdminUI();
+      }
+    }
+
+    async function addApplication(appData) {
+      const newApp = { ...appData, status: "pending", timestamp: new Date().toISOString() };
+      if (firebaseEnabled && db) {
+        try {
+          await addDoc(applicationsCol, newApp);
+          return true;
+        } catch(e) { alert("Firebase error: " + e.message); return false; }
+      } else {
+        applications.unshift({ ...newApp, id: Date.now().toString() });
+        localStorage.setItem("neo_apps_fallback", JSON.stringify(applications));
+        updateAdminUI();
+        return true;
+      }
+    }
+
+    async function updateStatus(id, newStatus) {
+      if (firebaseEnabled && db) {
+        await updateDoc(doc(db, "applications", id), { status: newStatus });
+      } else {
+        const app = applications.find(a => a.id === id);
+        if (app) app.status = newStatus;
+        localStorage.setItem("neo_apps_fallback", JSON.stringify(applications));
+        updateAdminUI();
+      }
+    }
+
+    async function deleteApplication(id) {
+      if (confirm("Delete this application?")) {
+        if (firebaseEnabled && db) {
+          await deleteDoc(doc(db, "applications", id));
+        } else {
+          applications = applications.filter(a => a.id !== id);
+          localStorage.setItem("neo_apps_fallback", JSON.stringify(applications));
+          updateAdminUI();
+        }
+      }
+    }
+
+    function updateAdminUI() {
+      const total = applications.length;
+      const approved = applications.filter(a => a.status === "approved").length;
+      const revenueBDT = total * 10000;
+      const revenueUSD = total * 83;
+      document.getElementById("totalApplicantsStat").innerText = total;
+      document.getElementById("approvedCountStat").innerText = approved;
+      document.getElementById("totalRevenueUSD").innerText = `$${revenueUSD.toLocaleString()}`;
+      document.getElementById("totalRevenueBDT").innerText = `৳${revenueBDT.toLocaleString()}`;
+      const tbody = document.getElementById("adminTableBody");
+      if (!tbody) return;
+      if (applications.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6">No applications</td></tr>'; return; }
+      tbody.innerHTML = applications.map(app => {
+        let statusBadge = app.status === "pending" ? '<span class="status-badge bg-yellow-100 text-yellow-800">⏳ Pending</span>' : (app.status === "approved" ? '<span class="status-badge bg-green-100 text-green-800">✅ Approved</span>' : '<span class="status-badge bg-red-100 text-red-800">❌ Rejected</span>');
+        let actionBtns = '';
+        if (app.status === "pending") {
+          actionBtns = `<button class="approve-btn bg-green-500 text-white px-2 py-1 rounded text-xs mr-1" data-id="${app.id}">Approve</button><button class="reject-btn bg-red-400 text-white px-2 py-1 rounded text-xs mr-1" data-id="${app.id}">Reject</button><button class="delete-btn bg-gray-500 text-white px-2 py-1 rounded text-xs" data-id="${app.id}">Delete</button>`;
+        } else {
+          actionBtns = `<button class="delete-btn bg-gray-500 text-white px-2 py-1 rounded text-xs" data-id="${app.id}">Delete</button>`;
+        }
+        return `<tr><td class="p-3">${escapeHtml(app.fullName)}</td><td>${escapeHtml(app.email)}</td><td>${escapeHtml(app.nid)}</td><td>${escapeHtml(app.phone)}</td><td class="font-mono text-xs">${escapeHtml(app.transactionId)}</td><td class="text-center">${statusBadge}</td><td class="text-center">${actionBtns}</td></tr>`;
+      }).join('');
+      // Attach events
+      document.querySelectorAll('.approve-btn').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.id, "approved")));
+      document.querySelectorAll('.reject-btn').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.id, "rejected")));
+      document.querySelectorAll('.delete-btn').forEach(btn => btn.addEventListener('click', () => deleteApplication(btn.dataset.id)));
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){return m==='&'?'&amp;':m==='<'?'&lt;':'&gt;';}); }
+
+    // Page navigation
+    const sections = { home:document.getElementById('homeSection'), services:document.getElementById('servicesSection'), notice:document.getElementById('noticeSection'), contact:document.getElementById('contactSection'), apply:document.getElementById('applySection') };
+    function showPage(pageId) { Object.values(sections).forEach(s => s?.classList.remove('active-page')); if(sections[pageId]) sections[pageId].classList.add('active-page'); window.scrollTo({top:0}); }
+    document.querySelectorAll('[data-page]').forEach(btn => btn.addEventListener('click', () => showPage(btn.getAttribute('data-page'))));
+
+    // Form submission
+    const form = document.getElementById('applicationForm');
+    document.getElementById('copyBkashBtn')?.addEventListener('click', () => { navigator.clipboard.writeText('+8801919456915'); alert('Copied!'); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const fatherName = document.getElementById('fatherName').value.trim();
+      const motherName = document.getElementById('motherName').value.trim();
+      const dob = document.getElementById('dob').value;
+      const gender = document.getElementById('gender').value;
+      const nid = document.getElementById('nid').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const transactionId = document.getElementById('transactionId').value.trim();
+      if (!fullName || !email || !fatherName || !motherName || !dob || !gender || !nid || !phone || !address || !transactionId) { alert('Please fill all fields'); return; }
+      if (!email.includes('@')) { alert('Invalid email'); return; }
+      if (!phone.match(/^(\+8801|01)[0-9]{9}$/)) { alert('Invalid BD phone number'); return; }
+      const success = await addApplication({ fullName, email, fatherName, motherName, dob, gender, nid, phone, address, transactionId });
+      if (success) { alert('Application submitted!'); form.reset(); }
+    });
+
+    // Admin panel shortcut
+    const pinModal = document.getElementById('pinModal');
+    const adminModal = document.getElementById('adminDashboardModal');
+    function openPinModal() { pinModal.classList.remove('hidden'); pinModal.classList.add('flex'); document.getElementById('adminPin').value = ''; }
+    function closePinModal() { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); }
+    function openAdminDashboard() { adminModal.classList.remove('hidden'); adminModal.classList.add('flex'); updateAdminUI(); }
+    function closeAdminDashboard() { adminModal.classList.add('hidden'); adminModal.classList.remove('flex'); }
+    document.getElementById('pinSubmitBtn')?.addEventListener('click', () => { if(document.getElementById('adminPin').value === '1234') { closePinModal(); openAdminDashboard(); } else { alert('Wrong PIN'); } });
+    document.getElementById('pinCloseBtn')?.addEventListener('click', closePinModal);
+    document.getElementById('closeDashboardBtn')?.addEventListener('click', closeAdminDashboard);
+    window.addEventListener('keydown', (e) => { if(e.ctrlKey && e.shiftKey && (e.key === 'K' || e.key === 'k')) { e.preventDefault(); openPinModal(); } if(e.key === 'Escape' && adminModal.classList.contains('flex')) closeAdminDashboard(); });
+    adminModal.addEventListener('click', (e) => { if(e.target === adminModal) closeAdminDashboard(); });
+    pinModal.addEventListener('click', (e) => { if(e.target === pinModal) closePinModal(); });
+
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-item').forEach(btn => btn.remove());
+      const pages = ['home','services','notice','contact','apply'];
+      pages.forEach(p => { const btn = document.createElement('button'); btn.innerText = p.charAt(0).toUpperCase()+p.slice(1); btn.className = "text-left px-4 py-2 text-white rounded-lg hover:bg-[#ff9800] hover:text-[#002147]"; btn.setAttribute('data-page', p); btn.addEventListener('click', () => { showPage(p); mobileMenu.classList.add('hidden'); }); mobileMenu.appendChild(btn); });
+    }
+
+    initDataSync();
+    showPage('home');
+    if (!firebaseEnabled) {
+      const warnDiv = document.createElement('div');
+      warnDiv.className = 'fixed bottom-4 left-4 bg-red-100 text-red-800 text-xs px-3 py-2 rounded-full z-50 shadow-lg';
+      warnDiv.innerHTML = '⚠️ Firebase not configured. Data will NOT sync across devices. <a href="#" onclick="alert(\'See instructions in code comments to set up free Firebase\')" class="underline">Fix now</a>';
+      document.body.appendChild(warnDiv);
+    } else {
+      const successDiv = document.createElement('div');
+      successDiv.className = 'fixed bottom-4 left-4 bg-green-100 text-green-800 text-xs px-3 py-2 rounded-full z-50 shadow-lg';
+      successDiv.innerHTML = '✅ Real-time sync ACTIVE. All devices share data!';
+      document.body.appendChild(successDiv);
+      setTimeout(() => successDiv.remove(), 5000);
+    }
+  </script>
+</body>
+</html>
